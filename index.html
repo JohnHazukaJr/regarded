@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reguarded — Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ========== Sidebar ========== -->
+    <aside class="sidebar">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="brand-name">Reguarded.</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg>
+          My references
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          Public profile
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          Documents
+        </a>
+
+        <hr class="nav-divider" />
+
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+          Settings
+        </a>
+        <a href="#" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          Help center
+        </a>
+      </nav>
+
+      <div class="views-card">
+        <div class="views-head">
+          <span class="eyebrow">Profile views</span>
+          <span class="views-delta">+18%</span>
+        </div>
+        <div class="views-count" id="viewsCount">42</div>
+        <div class="views-sub">in the last 30 days</div>
+        <div class="sparkbars" aria-hidden="true"><span style="height:21%"></span><span style="height:36%"></span><span style="height:29%"></span><span style="height:57%"></span><span style="height:43%"></span><span style="height:86%"></span><span style="height:100%"></span><span style="height:71%"></span><span style="height:100%"></span><span style="height:79%"></span></div>
+      </div>
+    </aside>
+
+    <!-- ========== Main ========== -->
+    <div class="main">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <span class="sep">/</span>
+          <strong>Overview</strong>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+            <span class="dot"></span>
+          </button>
+          <button class="avatar-btn" aria-label="Account menu">
+            <span class="avatar">AM</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero">
+          <div>
+            <p class="eyebrow date" id="today">Tuesday, March 18</p>
+            <h1 class="greeting"><span id="greeting">Good morning</span>, Alex.</h1>
+            <p class="lede">Your professional credibility, verified and ready whenever opportunity calls.</p>
+          </div>
+          <button class="btn-primary" id="requestBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Request a reference
+          </button>
+        </section>
+
+        <!-- Stat cards -->
+        <section class="grid-3">
+          <article class="card stat">
+            <div class="card-top">
+              <span class="badge badge-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <button class="more" aria-label="More options">&middot;&middot;&middot;</button>
+            </div>
+            <div class="stat-body">
+              <span class="stat-num">2</span>
+              <div>
+                <h3>Verified references</h3>
+                <p>Ready to share</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card stat">
+            <div class="card-top">
+              <span class="badge badge-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <button class="more" aria-label="More options">&middot;&middot;&middot;</button>
+            </div>
+            <div class="stat-body">
+              <span class="stat-num">1</span>
+              <div>
+                <h3>Pending requests</h3>
+                <p>Awaiting a response</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card profile-card">
+            <div class="card-top">
+              <span class="badge badge-dark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+              </span>
+              <span class="live"><span class="live-dot"></span>Live</span>
+            </div>
+            <p class="profile-label">Public profile</p>
+            <div class="profile-link-row">
+              <strong id="profileLink">reguarded.me/alexmorgan</strong>
+              <button class="copy-btn" id="copyBtn" aria-label="Copy profile link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Strength + tip -->
+        <section class="grid-2">
+          <article class="card strength">
+            <div class="strength-head">
+              <div>
+                <h3>Profile strength</h3>
+                <p>You're close to making a standout first impression.</p>
+              </div>
+              <span class="strength-pct" id="strengthPct">82%</span>
+            </div>
+            <div class="progress"><div class="progress-fill" id="strengthBar" style="width: 82%"></div></div>
+            <div class="strength-foot">
+              <span class="check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>
+              </span>
+              <span>Add one more verified reference to reach "Standout"</span>
+              <a href="#" class="link-accent" id="inviteLink">Invite someone &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card tip">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+            </span>
+            <div>
+              <h3>A little goes a long way</h3>
+              <p>Profiles with 3+ references stand out to recruiters.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body>
+</html>
