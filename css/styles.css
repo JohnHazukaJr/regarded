@@ -236,6 +236,63 @@ svg { width: 18px; height: 18px; flex-shrink: 0; }
 }
 .tip p { font-size: 14px; line-height: 1.5; margin-top: 4px; }
 
+/* ---------- References list ---------- */
+.tabs { display: flex; gap: 6px; margin-bottom: 18px; }
+.tab {
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 14px; font-weight: 500;
+  color: var(--muted);
+}
+.tab span { margin-left: 4px; color: #a0a5a2; }
+.tab:hover { color: var(--ink); }
+.tab.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+.tab.active span { color: #a8c4b7; }
+
+.ref-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ref-head { display: flex; align-items: center; gap: 14px; }
+.ref-avatar { flex-shrink: 0; }
+.ref-who { flex: 1; min-width: 0; }
+.ref-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.ref-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.status {
+  font-size: 12px; font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.status-verified { background: var(--green-soft); color: var(--forest); }
+.status-pending { background: var(--orange-soft); color: #c4482a; }
+
+.ref-text { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.ref-text summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--forest); }
+.ref-text blockquote {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--green-soft);
+  font-size: 15px; line-height: 1.6;
+}
+
+.ref-actions {
+  display: flex; gap: 8px;
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.btn-small {
+  font-size: 13px; font-weight: 600;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.btn-small:hover { border-color: #cfccc2; }
+.btn-quiet { border-color: transparent; background: none; color: var(--muted); }
+.btn-quiet:hover { color: #c4482a; border-color: transparent; }
+
+.empty { color: var(--muted); text-align: center; padding: 48px 0; }
+
 /* ---------- Request dialog ---------- */
 .modal {
   margin: auto;
@@ -308,4 +365,6 @@ svg { width: 18px; height: 18px; flex-shrink: 0; }
   .profile-card { grid-column: auto; }
   .strength-foot { flex-wrap: wrap; }
   .field-row { grid-template-columns: 1fr; }
+  .ref-head { flex-wrap: wrap; }
+  .ref-meta { flex-direction: row; align-items: center; width: 100%; padding-left: 52px; }
 }

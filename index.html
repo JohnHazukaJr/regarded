@@ -8,12 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <div class="app">
     <aside class="sidebar">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         </span>
@@ -21,11 +23,11 @@
       </a>
 
       <nav class="nav">
-        <a href="#" class="nav-link active">
+        <a href="index.html" class="nav-link active" aria-current="page">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           Overview
         </a>
-        <a href="#" class="nav-link">
+        <a href="references.html" class="nav-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg>
           My references
         </a>
@@ -86,7 +88,7 @@
             <h1 class="greeting"><span id="greeting">Good morning</span>, Alex.</h1>
             <p class="lede" id="summary">You have 2 verified references and 1 request waiting on a reply.</p>
           </div>
-          <button class="btn-primary" id="requestBtn">
+          <button class="btn-primary" data-open-request>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
             Request a reference
           </button>
@@ -157,7 +159,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>
               </span>
               <span>Add one more verified reference to reach "Standout"</span>
-              <a href="#" class="link-accent" id="inviteLink">Invite someone &rarr;</a>
+              <a href="#" class="link-accent" data-open-request>Invite someone &rarr;</a>
             </div>
           </article>
 
