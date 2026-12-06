@@ -31,7 +31,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg>
           My references
         </a>
-        <a href="#" class="nav-link">
+        <a href="profile.html" class="nav-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
           Public profile
         </a>
@@ -42,7 +42,7 @@
 
         <hr class="nav-divider" />
 
-        <a href="#" class="nav-link">
+        <a href="settings.html" class="nav-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
           Settings
         </a>
@@ -55,9 +55,9 @@
       <div class="views-card">
         <div class="views-head">
           <span class="eyebrow">Profile views</span>
-          <span class="views-delta">+18%</span>
+          <span class="views-delta" id="viewsDelta" hidden></span>
         </div>
-        <div class="views-count" id="viewsCount">42</div>
+        <div class="views-count" id="viewsCount">0</div>
         <div class="views-sub">in the last 30 days</div>
         <div class="sparkbars" id="sparkbars" aria-hidden="true"></div>
       </div>
@@ -72,12 +72,11 @@
         <div class="topbar-actions">
           <button class="icon-btn" aria-label="Notifications">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
-            <span class="dot"></span>
           </button>
-          <button class="avatar-btn" aria-label="Account menu">
-            <span class="avatar">AM</span>
+          <a href="settings.html" class="avatar-btn" aria-label="Account settings">
+            <span class="avatar" id="navAvatar"></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
+          </a>
         </div>
       </header>
 
@@ -85,8 +84,8 @@
         <section class="hero">
           <div>
             <p class="eyebrow date" id="today">Tuesday, March 18</p>
-            <h1 class="greeting"><span id="greeting">Good morning</span>, Alex.</h1>
-            <p class="lede" id="summary">You have 2 verified references and 1 request waiting on a reply.</p>
+            <h1 class="greeting" id="greeting">Welcome back.</h1>
+            <p class="lede" id="summary"></p>
           </div>
           <button class="btn-primary" data-open-request>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
@@ -103,7 +102,7 @@
               <button class="more" aria-label="More options">&middot;&middot;&middot;</button>
             </div>
             <div class="stat-body">
-              <span class="stat-num" id="verifiedCount">2</span>
+              <span class="stat-num" id="verifiedCount">0</span>
               <div>
                 <h3>Verified references</h3>
                 <p>Ready to share</p>
@@ -119,7 +118,7 @@
               <button class="more" aria-label="More options">&middot;&middot;&middot;</button>
             </div>
             <div class="stat-body">
-              <span class="stat-num" id="pendingCount">1</span>
+              <span class="stat-num" id="pendingCount">0</span>
               <div>
                 <h3>Pending requests</h3>
                 <p>Awaiting a response</p>
@@ -136,7 +135,7 @@
             </div>
             <p class="profile-label">Public profile</p>
             <div class="profile-link-row">
-              <strong id="profileLink">reguarded.me/alexmorgan</strong>
+              <a href="profile.html" id="profileLink"></a>
               <button class="copy-btn" id="copyBtn" aria-label="Copy profile link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
               </button>
@@ -149,17 +148,17 @@
             <div class="strength-head">
               <div>
                 <h3>Profile strength</h3>
-                <p>You're close to making a standout first impression.</p>
+                <p id="strengthNote"></p>
               </div>
-              <span class="strength-pct" id="strengthPct">82%</span>
+              <span class="strength-pct" id="strengthPct">0%</span>
             </div>
-            <div class="progress"><div class="progress-fill" id="strengthBar" style="width: 82%"></div></div>
-            <div class="strength-foot">
+            <div class="progress"><div class="progress-fill" id="strengthBar" style="width: 0"></div></div>
+            <div class="strength-foot" id="strengthFoot">
               <span class="check">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>
               </span>
-              <span>Add one more verified reference to reach "Standout"</span>
-              <a href="#" class="link-accent" data-open-request>Invite someone &rarr;</a>
+              <span id="strengthHint"></span>
+              <a href="#" class="link-accent" id="strengthAction" hidden></a>
             </div>
           </article>
 
@@ -180,7 +179,7 @@
   <dialog class="modal" id="requestDialog" aria-labelledby="requestTitle">
     <form method="dialog" id="requestForm">
       <h2 id="requestTitle">Request a reference</h2>
-      <p class="modal-sub">We'll email them a short form. Their answers are dated and attached to your profile once they submit.</p>
+      <p class="modal-sub">You'll get a link to send them. Once they fill it out, their reference is dated and added to your profile.</p>
 
       <label>
         Their name

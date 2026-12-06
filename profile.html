@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reguarded</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</head>
+<body class="public">
+  <div class="owner-bar" id="ownerBar" hidden>
+    <span>This is what employers see at <strong id="ownerUrl"></strong></span>
+    <div class="owner-actions">
+      <button class="btn-small" id="copyBtn">Copy link</button>
+      <a href="index.html" class="btn-small">Back to dashboard</a>
+    </div>
+  </div>
+
+  <main class="profile-page">
+    <div id="profileContent">
+      <header class="profile-header">
+        <span class="avatar profile-avatar" id="profileInitials"></span>
+        <div>
+          <h1 id="profileName"></h1>
+          <p id="profileHeadline"></p>
+        </div>
+      </header>
+
+      <p class="profile-summary" id="profileSummary"></p>
+
+      <ul class="testimonials" id="testimonials"></ul>
+      <p class="empty" id="emptyState" hidden></p>
+    </div>
+
+    <div class="not-found" id="notFound" hidden>
+      <h1>Profile not found</h1>
+      <p>Check the link for typos. The person may also have changed their profile address.</p>
+    </div>
+
+    <footer class="profile-footer">
+      <a href="index.html" class="brand-small">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        Reguarded
+      </a>
+      <p>Each reference was written and submitted by the person named, then dated by Reguarded. Contact details are shared on request.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
