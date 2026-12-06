@@ -10,6 +10,7 @@ Applicants request a dated reference from a former supervisor or coworker when t
 reguarded/
 ├── index.html        # Dashboard (Overview page)
 ├── css/styles.css    # Styles
+├── js/main.js        # Page behavior (greeting, copy link, request form)
 └── assets/           # Images (concept mockup, logos)
 ```
 

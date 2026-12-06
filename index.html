@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reguarded — Overview</title>
+  <title>Overview | Reguarded</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <div class="app">
-
-    <!-- ========== Sidebar ========== -->
     <aside class="sidebar">
       <a href="#" class="brand">
         <span class="brand-mark" aria-hidden="true">
@@ -58,11 +57,9 @@
         </div>
         <div class="views-count" id="viewsCount">42</div>
         <div class="views-sub">in the last 30 days</div>
-        <div class="sparkbars" aria-hidden="true"><span style="height:21%"></span><span style="height:36%"></span><span style="height:29%"></span><span style="height:57%"></span><span style="height:43%"></span><span style="height:86%"></span><span style="height:100%"></span><span style="height:71%"></span><span style="height:100%"></span><span style="height:79%"></span></div>
+        <div class="sparkbars" id="sparkbars" aria-hidden="true"></div>
       </div>
     </aside>
-
-    <!-- ========== Main ========== -->
     <div class="main">
       <header class="topbar">
         <div class="breadcrumb">
@@ -87,7 +84,7 @@
           <div>
             <p class="eyebrow date" id="today">Tuesday, March 18</p>
             <h1 class="greeting"><span id="greeting">Good morning</span>, Alex.</h1>
-            <p class="lede">Your professional credibility, verified and ready whenever opportunity calls.</p>
+            <p class="lede" id="summary">You have 2 verified references and 1 request waiting on a reply.</p>
           </div>
           <button class="btn-primary" id="requestBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
@@ -95,7 +92,6 @@
           </button>
         </section>
 
-        <!-- Stat cards -->
         <section class="grid-3">
           <article class="card stat">
             <div class="card-top">
@@ -105,7 +101,7 @@
               <button class="more" aria-label="More options">&middot;&middot;&middot;</button>
             </div>
             <div class="stat-body">
-              <span class="stat-num">2</span>
+              <span class="stat-num" id="verifiedCount">2</span>
               <div>
                 <h3>Verified references</h3>
                 <p>Ready to share</p>
@@ -121,7 +117,7 @@
               <button class="more" aria-label="More options">&middot;&middot;&middot;</button>
             </div>
             <div class="stat-body">
-              <span class="stat-num">1</span>
+              <span class="stat-num" id="pendingCount">1</span>
               <div>
                 <h3>Pending requests</h3>
                 <p>Awaiting a response</p>
@@ -146,7 +142,6 @@
           </article>
         </section>
 
-        <!-- Strength + tip -->
         <section class="grid-2">
           <article class="card strength">
             <div class="strength-head">
@@ -171,8 +166,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
             </span>
             <div>
-              <h3>A little goes a long way</h3>
-              <p>Profiles with 3+ references stand out to recruiters.</p>
+              <h3>Aim for three</h3>
+              <p>Most employers ask for three references. Having them on file means no scrambling later.</p>
             </div>
           </article>
         </section>
@@ -180,6 +175,46 @@
     </div>
   </div>
 
+  <dialog class="modal" id="requestDialog" aria-labelledby="requestTitle">
+    <form method="dialog" id="requestForm">
+      <h2 id="requestTitle">Request a reference</h2>
+      <p class="modal-sub">We'll email them a short form. Their answers are dated and attached to your profile once they submit.</p>
 
+      <label>
+        Their name
+        <input type="text" name="name" required autocomplete="off" />
+      </label>
+      <label>
+        Their email
+        <input type="email" name="email" required autocomplete="off" />
+      </label>
+      <div class="field-row">
+        <label>
+          They were your
+          <select name="relationship">
+            <option>Manager</option>
+            <option>Coworker</option>
+            <option>Direct report</option>
+            <option>Client</option>
+          </select>
+        </label>
+        <label>
+          Company
+          <input type="text" name="company" required />
+        </label>
+      </div>
+      <label>
+        Note <span class="optional">(optional)</span>
+        <textarea name="note" rows="3" placeholder="Anything you'd like them to mention"></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="cancelRequest">Cancel</button>
+        <button type="submit" class="btn-primary">Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
