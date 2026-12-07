@@ -7,6 +7,8 @@ function friendly(message: string): string {
   if (/email not confirmed/i.test(message))
     return "Confirm your email first. Check your inbox for the link.";
   if (/password should be at least/i.test(message)) return "Use at least 8 characters.";
+  if (/email rate limit/i.test(message))
+    return "We couldn't send the email because the hourly email limit was reached. Try again later.";
   if (/rate limit/i.test(message)) return "Too many attempts. Wait a minute and try again.";
   return message;
 }
