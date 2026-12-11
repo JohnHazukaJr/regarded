@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Icon from "./Icon";
 import { relationshipLabels, type Reference } from "../api/types";
-import { formatDate } from "../lib/format";
+import { formatDate, initials } from "../lib/format";
 
 interface Props {
   reference: Reference;
@@ -15,10 +15,15 @@ export default function ReferenceRow({ reference, clampBody = false, actions }: 
   return (
     <li className="ref-row">
       <div className="ref-main">
-        <p className="ref-name">{reference.referee_name}</p>
-        <p className="ref-role">
-          {relationshipLabels[reference.relationship]}, {reference.company}
-        </p>
+        <span className={`avatar${isVerified ? " verified" : ""}`} aria-hidden="true">
+          {initials(reference.referee_name)}
+        </span>
+        <div>
+          <p className="ref-name">{reference.referee_name}</p>
+          <p className="ref-role">
+            {relationshipLabels[reference.relationship]}, {reference.company}
+          </p>
+        </div>
       </div>
 
       <p className={`ref-status ${reference.status}`}>

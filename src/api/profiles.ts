@@ -1,7 +1,7 @@
 import { supabase } from "../lib/supabase";
 import type { Profile, PublicProfile } from "./types";
 
-const COLUMNS = "id, username, name, headline, location";
+const COLUMNS = "id, username, name, headline, location, is_demo";
 
 export async function getProfile(userId: string): Promise<Profile> {
   const { data, error } = await supabase.from("profiles").select(COLUMNS).eq("id", userId).single();
@@ -20,8 +20,11 @@ export async function updateProfile(userId: string, changes: ProfileChanges): Pr
     .single();
 
   if (error?.code === "23505") throw new Error("That profile link is already taken.");
-  if (error?.code === "23514")
-    throw new Error("Check the profile link: 3 to 30 letters, numbers or dashes.");
+  if (error?.code === "23514") {
+    if (/username/.test(error.message))
+      throw new Error("Check the profile link: 3 to 30 lowercase letters, numbers or dashes.");
+    throw new Error("Check your name, headline and location. One of them is too long.");
+  }
   if (error) throw error;
   return data;
 }

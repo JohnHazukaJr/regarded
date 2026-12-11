@@ -1,7 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUserId } from "../auth/useAuth";
 import { getProfile, updateProfile, type ProfileChanges } from "../api/profiles";
-import { createRequest, deleteReference, listReferences } from "../api/references";
+import {
+  createRequest,
+  deleteReference,
+  listReferences,
+  sendRequestEmail,
+} from "../api/references";
 import { getViewStats } from "../api/views";
 import type { NewRequest } from "../api/types";
 
@@ -39,6 +44,15 @@ export function useDeleteReference() {
   return useMutation({
     mutationFn: deleteReference,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["references", userId] }),
+  });
+}
+
+export function useSendRequestEmail() {
+  const userId = useUserId();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: sendRequestEmail,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["references", userId] }),
   });
 }
 

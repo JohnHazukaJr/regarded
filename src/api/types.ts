@@ -4,6 +4,7 @@ export interface Profile {
   name: string;
   headline: string;
   location: string;
+  is_demo: boolean;
 }
 
 export type Relationship = "manager" | "coworker" | "direct_report" | "client";
@@ -42,13 +43,14 @@ export interface NewRequest {
 export interface ViewStats {
   last_30: number;
   prior_30: number;
-  buckets: number[];
 }
 
 // What anyone can see at /p/:username. No referee emails or tokens.
 export interface PublicReference {
   id: string;
   referee_name: string;
+  // Domain of the address the request was sent to, e.g. "brightline.com".
+  referee_domain: string;
   relationship: Relationship;
   company: string;
   body: string;
@@ -61,6 +63,7 @@ export interface PublicProfile {
   name: string;
   headline: string;
   location: string;
+  is_demo: boolean;
   references: PublicReference[];
 }
 
@@ -73,4 +76,5 @@ export interface RequestInfo {
   note: string;
   status: ReferenceStatus;
   responded_at: string | null;
+  is_demo: boolean;
 }

@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
+import { FocusHeading } from "../components/PageState";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { sendPasswordReset } from "../api/auth";
 import { field, useFormAction } from "../hooks/useFormAction";
 
 export default function ForgotPassword() {
+  useDocumentTitle("Reset your password");
   const [sentTo, setSentTo] = useState("");
 
   const { onSubmit, pending, error } = useFormAction(async (data) => {
@@ -17,7 +20,7 @@ export default function ForgotPassword() {
     return (
       <AuthCard>
         <div className="form">
-          <h1>Check your email</h1>
+          <FocusHeading>Check your email</FocusHeading>
           <p className="form-sub">
             If there's an account for <strong>{sentTo}</strong>, a link to reset the password is on
             its way.
@@ -45,7 +48,7 @@ export default function ForgotPassword() {
           </p>
         )}
         <button type="submit" className="btn btn-block" disabled={pending}>
-          Send reset link
+          {pending ? "Sending…" : "Send reset link"}
         </button>
         <p className="form-foot">
           <Link to="/login">Back to sign in</Link>

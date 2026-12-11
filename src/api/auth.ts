@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import { deleteAccount } from "./profiles";
 
 // Supabase's messages are written for developers; these are for people.
 function friendly(message: string): string {
@@ -35,8 +36,29 @@ export async function signIn(email: string, password: string) {
   await run(supabase.auth.signInWithPassword({ email, password }));
 }
 
+// A private sandbox for people trying the app: no email, no password. The
+// database fills it with a sample profile (see handle_new_user).
+export async function startDemo() {
+  const { error } = await supabase.auth.signInAnonymously();
+  if (error) {
+    throw new Error(
+      /anonymous/i.test(error.message)
+        ? "The demo is switched off right now. Create a free account instead."
+        : friendly(error.message),
+    );
+  }
+}
+
 export async function signOut() {
   await run(supabase.auth.signOut());
+}
+
+// Used by "Delete account" and "End demo": demo sandboxes are anonymous
+// accounts, so ending one deletes it rather than leaving sample data behind.
+export async function deleteAccountAndSignOut() {
+  await deleteAccount();
+  // The account is already gone on the server, so only the local session needs clearing.
+  await supabase.auth.signOut({ scope: "local" });
 }
 
 export async function sendPasswordReset(email: string) {

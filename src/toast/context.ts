@@ -1,3 +1,5 @@
 import { createContext } from "react";
 
-export const ToastContext = createContext<(message: string) => void>(() => {});
+export type ToastTone = "info" | "error";
+
+export const ToastContext = createContext<(message: string, tone?: ToastTone) => void>(() => {});

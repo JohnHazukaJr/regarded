@@ -1,15 +1,23 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
-import { signIn, signUp } from "../api/auth";
+import { FocusHeading } from "../components/PageState";
+import { signIn, signUp, startDemo } from "../api/auth";
 import { useAuth } from "../auth/useAuth";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { field, useFormAction } from "../hooks/useFormAction";
+import { useToast } from "../toast/useToast";
 
 export default function Login({ mode }: { mode: "signin" | "signup" }) {
+  const isSignUp = mode === "signup";
+  useDocumentTitle(isSignUp ? "Create an account" : "Sign in");
+
   const { session } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const toast = useToast();
   const [confirmEmail, setConfirmEmail] = useState("");
+  const [startingDemo, setStartingDemo] = useState(false);
 
   const from = (location.state as { from?: string } | null)?.from ?? "/";
 
@@ -29,23 +37,40 @@ export default function Login({ mode }: { mode: "signin" | "signup" }) {
     navigate(from, { replace: true });
   });
 
+  async function tryDemo() {
+    setStartingDemo(true);
+    try {
+      await startDemo();
+      navigate("/", { replace: true });
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Couldn't start the demo.", "error");
+      setStartingDemo(false);
+    }
+  }
+
   if (session) return <Navigate to={from} replace />;
 
   if (confirmEmail) {
     return (
       <AuthCard>
         <div className="form">
-          <h1>Check your email</h1>
+          <FocusHeading>Check your email</FocusHeading>
           <p className="form-sub">
             We sent a confirmation link to <strong>{confirmEmail}</strong>. Open it to finish
             creating your account.
+          </p>
+          <p className="form-foot">
+            Wrong address?{" "}
+            <Link to="/signup" onClick={() => setConfirmEmail("")}>
+              Start over
+            </Link>
+            {" · "}
+            <Link to="/login">Back to sign in</Link>
           </p>
         </div>
       </AuthCard>
     );
   }
-
-  const isSignUp = mode === "signup";
 
   return (
     <AuthCard>
@@ -67,17 +92,23 @@ export default function Login({ mode }: { mode: "signin" | "signup" }) {
           Email
           <input type="email" name="email" required autoComplete="email" />
         </label>
-        <label>
-          Password
+        <div className="field">
+          <label htmlFor="password">Password</label>
           <input
+            id="password"
             type="password"
             name="password"
             required
             minLength={isSignUp ? 8 : undefined}
             autoComplete={isSignUp ? "new-password" : "current-password"}
+            aria-describedby={isSignUp ? "password-hint" : undefined}
           />
-          {isSignUp && <span className="hint">At least 8 characters</span>}
-        </label>
+          {isSignUp && (
+            <span className="hint" id="password-hint">
+              At least 8 characters
+            </span>
+          )}
+        </div>
 
         {error && (
           <p className="form-error" role="alert">
@@ -86,7 +117,7 @@ export default function Login({ mode }: { mode: "signin" | "signup" }) {
         )}
 
         <button type="submit" className="btn btn-block" disabled={pending}>
-          {isSignUp ? "Create account" : "Sign in"}
+          {pending ? "One moment…" : isSignUp ? "Create account" : "Sign in"}
         </button>
 
         {isSignUp ? (
@@ -103,6 +134,18 @@ export default function Login({ mode }: { mode: "signin" | "signup" }) {
             </p>
           </>
         )}
+
+        <div className="form-divider">
+          <span>or</span>
+        </div>
+        <button
+          type="button"
+          className="btn btn-secondary btn-block"
+          onClick={tryDemo}
+          disabled={startingDemo}
+        >
+          {startingDemo ? "Setting up your demo…" : "Try the demo, no account needed"}
+        </button>
       </form>
     </AuthCard>
   );

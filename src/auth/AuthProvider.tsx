@@ -10,10 +10,12 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session))
+      // A broken stored session shouldn't leave the app on a blank screen.
+      .catch(() => setSession(null))
+      .finally(() => setLoading(false));
 
     const { data } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next);
@@ -24,5 +26,9 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, [queryClient]);
 
-  return <AuthContext.Provider value={{ session, loading }}>{children}</AuthContext.Provider>;
+  const isDemo = Boolean(session?.user.is_anonymous);
+
+  return (
+    <AuthContext.Provider value={{ session, loading, isDemo }}>{children}</AuthContext.Provider>
+  );
 }

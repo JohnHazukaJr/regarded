@@ -1,5 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
+import { PageLoading } from "../components/PageState";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { updatePassword } from "../api/auth";
 import { useAuth } from "../auth/useAuth";
 import { useToast } from "../toast/useToast";
@@ -7,6 +9,7 @@ import { useFormAction } from "../hooks/useFormAction";
 
 // The emailed reset link signs the person in, then lands here to pick a new password.
 export default function ResetPassword() {
+  useDocumentTitle("Choose a new password");
   const { session, loading } = useAuth();
   const navigate = useNavigate();
   const toast = useToast();
@@ -17,7 +20,7 @@ export default function ResetPassword() {
     navigate("/", { replace: true });
   });
 
-  if (loading) return null;
+  if (loading) return <PageLoading />;
 
   if (!session) {
     return (
@@ -38,24 +41,28 @@ export default function ResetPassword() {
       <form className="form" onSubmit={onSubmit}>
         <h1>Choose a new password</h1>
         <p className="form-sub">For {session.user.email}</p>
-        <label>
-          New password
+        <div className="field">
+          <label htmlFor="new-password">New password</label>
           <input
+            id="new-password"
             type="password"
             name="password"
             required
             minLength={8}
             autoComplete="new-password"
+            aria-describedby="new-password-hint"
           />
-          <span className="hint">At least 8 characters</span>
-        </label>
+          <span className="hint" id="new-password-hint">
+            At least 8 characters
+          </span>
+        </div>
         {error && (
           <p className="form-error" role="alert">
             {error}
           </p>
         )}
         <button type="submit" className="btn btn-block" disabled={pending}>
-          Save password
+          {pending ? "Saving…" : "Save password"}
         </button>
       </form>
     </AuthCard>
