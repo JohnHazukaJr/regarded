@@ -7,7 +7,8 @@ declare
   demo uuid := (select id from auth.users where email = 'regarded-demo@mailinator.com');
 begin
   if demo is null then
-    raise exception 'Sign up regarded-demo@mailinator.com in the app before running this.';
+    raise notice 'No demo account yet. Sign up regarded-demo@mailinator.com in the app, then run this again.';
+    return;
   end if;
 
   update public.profiles
