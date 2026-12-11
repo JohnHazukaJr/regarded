@@ -8,6 +8,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { field, useFormAction } from "../hooks/useFormAction";
 import { useToast } from "../toast/useToast";
 import { deleteAccountAndSignOut, signOut, updateEmail, updatePassword } from "../api/auth";
+import { appDisplayUrl } from "../lib/urls";
 
 function ProfileForm() {
   const { data: profile, isPending, refetch } = useMyProfile();
@@ -67,7 +68,7 @@ function ProfileForm() {
           <div className="field">
             <label htmlFor="username">Profile link</label>
             <span className="input-prefix">
-              <span aria-hidden="true">{location.host}/p/</span>
+              <span aria-hidden="true">{appDisplayUrl("/p/")}</span>
               <input
                 id="username"
                 name="username"

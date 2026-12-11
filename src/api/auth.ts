@@ -1,5 +1,6 @@
 import { supabase } from "../lib/supabase";
 import { deleteAccount } from "./profiles";
+import { appUrl } from "../lib/urls";
 
 // Supabase's messages are written for developers; these are for people.
 function friendly(message: string): string {
@@ -25,7 +26,7 @@ export async function signUp(name: string, email: string, password: string) {
     supabase.auth.signUp({
       email,
       password,
-      options: { data: { name }, emailRedirectTo: `${location.origin}/` },
+      options: { data: { name }, emailRedirectTo: appUrl("/") },
     }),
   );
   // No session means the project requires email confirmation first.
@@ -64,7 +65,7 @@ export async function deleteAccountAndSignOut() {
 export async function sendPasswordReset(email: string) {
   await run(
     supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${location.origin}/reset-password`,
+      redirectTo: appUrl("/reset-password"),
     }),
   );
 }
@@ -76,7 +77,7 @@ export async function updatePassword(password: string) {
 // Returns true when Supabase is waiting for the new address to be confirmed.
 export async function updateEmail(email: string) {
   const { data } = await run(
-    supabase.auth.updateUser({ email }, { emailRedirectTo: `${location.origin}/settings` }),
+    supabase.auth.updateUser({ email }, { emailRedirectTo: appUrl("/settings") }),
   );
   return Boolean(data.user?.new_email);
 }

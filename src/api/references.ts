@@ -47,11 +47,11 @@ export async function deleteReference(id: string) {
   if (error) throw error;
 }
 
-// The private link for a pending request, for owners who'd rather send it themselves.
-export async function getRequestLink(id: string): Promise<string> {
+// The private token for a pending request, for owners who'd rather send the link themselves.
+export async function getRequestToken(id: string): Promise<string> {
   const { data, error } = await supabase.rpc("get_request_link", { p_reference_id: id });
   if (error || !data) throw new Error("Couldn't get the link. It may have been answered already.");
-  return `${location.origin}/r/${data}`;
+  return data;
 }
 
 // Emails the referee their link. Resolves to when it was sent.

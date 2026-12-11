@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Icon from "./Icon";
-import { getRequestLink } from "../api/references";
+import { getRequestToken } from "../api/references";
+import { appUrl, requestPath } from "../lib/urls";
 import { useToast } from "../toast/useToast";
 
 // Copies the private response link for a pending request.
@@ -20,7 +21,7 @@ export default function CopyLinkButton({
   async function copy() {
     setBusy(true);
     try {
-      const link = await getRequestLink(referenceId);
+      const link = appUrl(requestPath(await getRequestToken(referenceId)));
       try {
         await navigator.clipboard.writeText(link);
         toast("Link copied. Only send it to the person you asked.");
@@ -60,8 +61,7 @@ export function OpenAsRefereeButton({
   async function open() {
     setBusy(true);
     try {
-      const link = await getRequestLink(referenceId);
-      navigate(new URL(link).pathname);
+      navigate(requestPath(await getRequestToken(referenceId)));
     } catch (err) {
       toast(err instanceof Error ? err.message : "Couldn't open the link.", "error");
       setBusy(false);

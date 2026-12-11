@@ -81,7 +81,19 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and a build on every
    Resend only delivers to other people's addresses once you've verified a sending domain. Until then, requests are still saved and the owner can copy the link instead.
 6. **Demo cleanup.** If the `pg_cron` extension is enabled, the migration schedules a nightly cleanup of demo sandboxes older than three days. Otherwise, run `select public.purge_demo_users();` now and then.
 
-## Deploy to Vercel
+## Deploy (GitHub Pages)
+
+Every push to `main` builds the app and publishes it to `https://<user>.github.io/<repo>/` through `.github/workflows/deploy-pages.yml`.
+
+One-time setup: on GitHub, open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**. Then add the Pages address in Supabase → Authentication → URL Configuration, as the Site URL and as a redirect URL.
+
+How it works on Pages:
+
+- the build sets Vite's `base` to `/<repo>/`, and every link goes through `src/lib/urls.ts`, so the app works from that folder;
+- `404.html` is a copy of `index.html`, so direct links like `/p/name` and `/r/token` still load the app;
+- the Supabase URL and publishable key are in the workflow. Both are public by design: they ship inside the site's JavaScript, and row-level security protects the data.
+
+### Or deploy to Vercel
 
 Import the repository and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables. `vercel.json` handles the rest:
 
