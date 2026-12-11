@@ -183,6 +183,7 @@ button:disabled {
 }
 .app-nav a {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   color: var(--ink-2);
   font-size: 15px;

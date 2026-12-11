@@ -67,7 +67,9 @@ export default function ConfirmDialog({
 
         {requireText && (
           <label>
-            Type <strong className="mono">{requireText}</strong> to confirm
+            <span>
+              Type <strong className="mono">{requireText}</strong> to confirm
+            </span>
             <input
               value={typed}
               onChange={(e) => setTyped(e.target.value)}

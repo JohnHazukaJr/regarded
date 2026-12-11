@@ -21,12 +21,11 @@ function DemoBanner() {
     <div className="demo-banner">
       <div className="demo-banner-inner">
         <p>
-          <strong>You're in a demo.</strong> This is a private sandbox with sample data. Nothing is
-          emailed, and it's deleted after three days.
+          <strong>Demo sandbox:</strong> sample data, nothing is emailed, deleted after three days.
         </p>
         <p>
-          Try the full loop: on <Link to="/references?filter=pending">References</Link>, copy the
-          link on Priya's request and open it to write the reference as her.
+          Try the full loop: open the <Link to="/references?filter=pending">waiting request</Link>,
+          choose <strong>Write it as…</strong> to play the referee, then check your public profile.
         </p>
       </div>
     </div>

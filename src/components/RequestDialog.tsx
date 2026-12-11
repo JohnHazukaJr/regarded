@@ -100,29 +100,32 @@ export default function RequestDialog({ open, onClose }: Props) {
               `Request for ${name} saved`
             )}
           </h2>
-          <p className="form-sub">
-            {sent.emailed
-              ? `${name} has a private link at ${sent.reference.referee_email}. You can also copy it and send it yourself, by text or in a message.`
-              : `${sent.problem} Copy ${name}'s private link and send it yourself. Anyone with the link can write this reference, so only send it to ${name}.`}
-          </p>
-          {isDemo && (
-            <p className="callout">
-              In the demo you can play {name}: open the link and write the reference yourself. It'll
-              show up as verified on your profile.
+          {isDemo ? (
+            <p className="form-sub">
+              Nothing is emailed in the demo. Play {name} yourself: open the link, write the
+              reference, and it shows up as verified on your profile.
+            </p>
+          ) : (
+            <p className="form-sub">
+              {sent.emailed
+                ? `${name} has a private link at ${sent.reference.referee_email}. You can also copy it and send it yourself, by text or in a message.`
+                : `${sent.problem} Copy ${name}'s private link and send it yourself. Anyone with the link can write this reference, so only send it to ${name}.`}
             </p>
           )}
           <div className="modal-actions">
             <CopyLinkButton referenceId={sent.reference.id} className="btn btn-secondary" />
-            {isDemo && (
-              <OpenAsRefereeButton
-                referenceId={sent.reference.id}
-                name={name}
-                className="btn btn-secondary"
-              />
+            {isDemo ? (
+              <>
+                <button type="button" className="btn btn-secondary" onClick={onClose}>
+                  Done
+                </button>
+                <OpenAsRefereeButton referenceId={sent.reference.id} name={name} className="btn" />
+              </>
+            ) : (
+              <button type="button" className="btn" onClick={onClose}>
+                Done
+              </button>
             )}
-            <button type="button" className="btn" onClick={onClose}>
-              Done
-            </button>
           </div>
         </div>
       ) : (
@@ -166,7 +169,9 @@ export default function RequestDialog({ open, onClose }: Props) {
             </label>
           </div>
           <label>
-            Note <span className="optional">(optional)</span>
+            <span>
+              Note <span className="optional">(optional)</span>
+            </span>
             <textarea
               name="note"
               rows={3}
