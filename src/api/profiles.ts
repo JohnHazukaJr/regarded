@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabase";
-import type { Profile } from "./types";
+import type { Profile, PublicProfile } from "./types";
 
 const COLUMNS = "id, username, name, headline, location";
 
@@ -29,4 +29,10 @@ export async function updateProfile(userId: string, changes: ProfileChanges): Pr
 export async function deleteAccount() {
   const { error } = await supabase.rpc("delete_account");
   if (error) throw error;
+}
+
+export async function getPublicProfile(username: string): Promise<PublicProfile | null> {
+  const { data, error } = await supabase.rpc("get_public_profile", { p_username: username });
+  if (error) throw error;
+  return data;
 }

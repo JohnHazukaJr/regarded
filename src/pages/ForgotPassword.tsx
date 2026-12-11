@@ -22,7 +22,7 @@ export default function ForgotPassword() {
             If there's an account for <strong>{sentTo}</strong>, a link to reset the password is on
             its way.
           </p>
-          <p className="form-switch">
+          <p className="form-foot">
             <Link to="/login">Back to sign in</Link>
           </p>
         </div>
@@ -44,10 +44,10 @@ export default function ForgotPassword() {
             {error}
           </p>
         )}
-        <button type="submit" className="btn-primary btn-block" disabled={pending}>
+        <button type="submit" className="btn btn-block" disabled={pending}>
           Send reset link
         </button>
-        <p className="form-switch">
+        <p className="form-foot">
           <Link to="/login">Back to sign in</Link>
         </p>
       </form>

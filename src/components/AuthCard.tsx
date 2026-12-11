@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Brand from "./Brand";
 
-// Centered card used by sign in, sign up, password reset and the referee page.
+// Narrow single-column page used by sign in, sign up, password reset and the referee form.
 export default function AuthCard({
   children,
   wide = false,
@@ -12,7 +12,7 @@ export default function AuthCard({
   return (
     <main className={`auth${wide ? " auth-wide" : ""}`}>
       <Brand />
-      <div className="card auth-card">{children}</div>
+      <div className="auth-box">{children}</div>
     </main>
   );
 }

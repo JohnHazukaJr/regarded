@@ -48,9 +48,9 @@ export default function RequestDialog({ open, onClose }: Props) {
 
   return (
     <dialog className="modal" ref={dialog} onClose={onClose} aria-labelledby="requestTitle">
-      <form ref={form} onSubmit={handleSubmit}>
+      <form ref={form} className="form" onSubmit={handleSubmit}>
         <h2 id="requestTitle">Request a reference</h2>
-        <p className="modal-sub">
+        <p className="form-sub">
           We'll email them a link. Once they fill it out, their reference is dated and added to your
           profile.
         </p>
@@ -96,10 +96,10 @@ export default function RequestDialog({ open, onClose }: Props) {
         )}
 
         <div className="modal-actions">
-          <button type="button" className="btn-ghost" onClick={onClose}>
+          <button type="button" className="btn btn-secondary" onClick={onClose}>
             Cancel
           </button>
-          <button type="submit" className="btn-primary" disabled={createRequest.isPending}>
+          <button type="submit" className="btn" disabled={createRequest.isPending}>
             {createRequest.isPending ? "Saving…" : "Send request"}
           </button>
         </div>

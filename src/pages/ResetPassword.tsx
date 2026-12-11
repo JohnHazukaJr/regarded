@@ -25,7 +25,7 @@ export default function ResetPassword() {
         <div className="form">
           <h1>This link has expired</h1>
           <p className="form-sub">Reset links only work once and for a limited time.</p>
-          <p className="form-switch">
+          <p className="form-foot">
             <Link to="/forgot-password">Send a new link</Link>
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function ResetPassword() {
             {error}
           </p>
         )}
-        <button type="submit" className="btn-primary btn-block" disabled={pending}>
+        <button type="submit" className="btn btn-block" disabled={pending}>
           Save password
         </button>
       </form>

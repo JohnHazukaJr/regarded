@@ -85,20 +85,20 @@ export default function Login({ mode }: { mode: "signin" | "signup" }) {
           </p>
         )}
 
-        <button type="submit" className="btn-primary btn-block" disabled={pending}>
+        <button type="submit" className="btn btn-block" disabled={pending}>
           {isSignUp ? "Create account" : "Sign in"}
         </button>
 
         {isSignUp ? (
-          <p className="form-switch">
+          <p className="form-foot">
             Already have one? <Link to="/login">Sign in</Link>
           </p>
         ) : (
           <>
-            <p className="form-switch">
+            <p className="form-foot">
               New here? <Link to="/signup">Create an account</Link>
             </p>
-            <p className="form-switch">
+            <p className="form-foot">
               <Link to="/forgot-password">Forgot your password?</Link>
             </p>
           </>

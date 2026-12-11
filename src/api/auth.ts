@@ -51,6 +51,10 @@ export async function updatePassword(password: string) {
   await run(supabase.auth.updateUser({ password }));
 }
 
+// Returns true when Supabase is waiting for the new address to be confirmed.
 export async function updateEmail(email: string) {
-  await run(supabase.auth.updateUser({ email }));
+  const { data } = await run(
+    supabase.auth.updateUser({ email }, { emailRedirectTo: `${location.origin}/settings` }),
+  );
+  return Boolean(data.user?.new_email);
 }

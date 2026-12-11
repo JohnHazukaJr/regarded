@@ -6,7 +6,7 @@ Applicants request a dated reference from a former supervisor or coworker when t
 
 ## Status
 
-Being rebuilt as a React + Supabase app so accounts, references and profile links work across devices. The original static prototype lives in `legacy/` until every page is ported; open `legacy/login.html` to try it.
+React + Supabase app. Working: accounts, requesting references, the referee response page, public profiles, settings and profile view counts. Next up: emailing requests to referees, tests, CI and deployment.
 
 ## Development
 
