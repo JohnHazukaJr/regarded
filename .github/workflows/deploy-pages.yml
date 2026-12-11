@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -38,6 +38,13 @@ jobs:
       # direct links like /p/name and /r/token load the app, which then
       # reads the address and shows the right page.
       - run: cp dist/index.html dist/404.html
+      # Also publish to the gh-pages branch, so Pages works whether its
+      # source is set to "GitHub Actions" or to the gh-pages branch.
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: dist
+          force_orphan: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -45,6 +52,8 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Fails harmlessly when Pages is set to publish from the gh-pages branch.
+    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
