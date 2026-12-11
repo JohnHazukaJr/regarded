@@ -114,6 +114,15 @@ button:disabled {
 .btn:hover:not(:disabled) {
   background: var(--blue-dark);
 }
+a.btn,
+a.btn:hover {
+  color: #fff;
+  text-decoration: none;
+}
+a.btn-secondary,
+a.btn-secondary:hover {
+  color: var(--ink);
+}
 .btn-secondary {
   background: var(--paper);
   color: var(--ink);
