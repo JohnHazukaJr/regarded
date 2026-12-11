@@ -80,10 +80,10 @@ export default function Landing() {
             </p>
             <figcaption className="letter-sign">
               <p className="ref-name">Operations manager</p>
-              <p className="ref-role">Manager, regional freight company</p>
+              <p className="ref-role">Manager, Northline Freight</p>
               <p className="ref-status verified">
                 <Icon name="check" />
-                Verified via @company email, dated
+                Verified via @northlinefreight.com, Mar 4, 2026
               </p>
             </figcaption>
           </figure>

@@ -87,7 +87,10 @@ export default function PublicProfile() {
         ) : (
           <div className="not-found">
             <h1>Profile not found</h1>
-            <p>Check the link for typos. The person may have changed their profile address.</p>
+            <p>
+              Check the link for typos. The person may have changed their profile address.{" "}
+              <Link to="/">What is Regarded?</Link>
+            </p>
           </div>
         )}
       </main>
